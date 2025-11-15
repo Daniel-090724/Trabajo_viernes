@@ -30,7 +30,6 @@ def actualizar_nota(nota_id: int, nueva_nota: Nota):
         if nota.id == nota_id:
             notas[index] = nueva_nota
             return {"mensaje": "Nota actualizada", "nota": nueva_nota}
-
     raise HTTPException(status_code=404, detail="Nota no encontrada")
 
 # DELETE - Borrar una nota
@@ -40,9 +39,12 @@ def borrar_nota(nota_id: int):
         if nota.id == nota_id:
             notas.pop(index)
             return {"mensaje": "Nota eliminada"}
-
     raise HTTPException(status_code=404, detail="Nota no encontrada")
 
+# GET - Inicio
 @app.get("/")
-def inicio ():
-    return {"mensaje": "API de notas funcionando correctament", "endpoints": ["/notas", "/docs"]}
+def inicio():
+    return {
+        "mensaje": "API de notas funcionando correctamente",
+        "endpoints": ["/notas", "/docs"]
+    }
